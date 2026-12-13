@@ -4,6 +4,14 @@
 
 ## Bêta — Charte Apicarnet
 
+### Lot 7 : essai sans compte (bêta uniquement)
+- **Mode démo** : `beta/?demo` (ou l'adresse courte `/demo/`) ouvre l'appli sans compte, avec une exploitation fictive : 5 ruchers, 90 ruches, 15 visites sur 6 mois, traitements, rappels, transhumance, déclaration annuelle.
+- Tout marche comme dans la vraie appli (ajouter une visite, la grille, un rucher, le registre…), mais rien n'est envoyé à Firebase : les données restent dans la page et repartent de zéro à la fermeture.
+- Les données d'un vrai compte sur le même téléphone ne sont jamais touchées (stockage local isolé en démo).
+- Bandeau « Démo » + bouton **Créer mon compte** (ouvre directement le formulaire de création), fiche d'accueil, « Quitter la démo » dans le Menu.
+- Écran de connexion : bouton **Essayer sans compte**. Page d'accueil du site : bouton « Essayer sans compte ».
+- Nouveau fichier `js/demo.js` (chargé avant `firebase-init.js`). Service worker v4.7.0.
+
 ### Lot 6 : grille des ruches (bêta uniquement)
 - Nouveau choix **Grille des ruches** dans le bouton + : une case par ruche du rucher, on tapote pour « poser un caillou » (À surveiller, Nourrie, À traiter, RAS), ou on glisse le doigt sur plusieurs cases.
 - **Valider les autres ruches** passe d'un coup les ruches non marquées en RAS.

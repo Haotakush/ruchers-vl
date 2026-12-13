@@ -12,19 +12,27 @@ const firebaseConfig = {
   appId: "1:570332949303:web:62c7e26712032718e6c8b2"
 };
 
-firebase.initializeApp(firebaseConfig);
+let auth, db, storage;
 
-const auth    = firebase.auth();
-const db      = firebase.firestore();
-const storage = firebase.storage();
+if (typeof DEMO_MODE !== 'undefined' && DEMO_MODE) {
+  // Mode démo (?demo) : faux Firebase en mémoire, voir demo.js
+  ({ auth, db, storage } = createDemoFirebase());
+  console.log('🐝 Mode démo — aucune donnée envoyée à Firebase');
+} else {
+  firebase.initializeApp(firebaseConfig);
 
-db.enablePersistence({ synchronizeTabs: true })
-  .catch(err => {
-    if (err.code === 'failed-precondition') {
-      console.warn('Firestore persistance : plusieurs onglets ouverts.');
-    } else if (err.code === 'unimplemented') {
-      console.warn('Firestore persistance : non supportée.');
-    }
-  });
+  auth    = firebase.auth();
+  db      = firebase.firestore();
+  storage = firebase.storage();
 
-console.log('🔥 Firebase v1.3 initialisé —', firebaseConfig.projectId);
+  db.enablePersistence({ synchronizeTabs: true })
+    .catch(err => {
+      if (err.code === 'failed-precondition') {
+        console.warn('Firestore persistance : plusieurs onglets ouverts.');
+      } else if (err.code === 'unimplemented') {
+        console.warn('Firestore persistance : non supportée.');
+      }
+    });
+
+  console.log('🔥 Firebase v1.3 initialisé —', firebaseConfig.projectId);
+}
