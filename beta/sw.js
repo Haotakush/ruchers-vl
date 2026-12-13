@@ -7,7 +7,7 @@
        pour invalider l'ancien cache et déclencher la mise à jour.
    ============================================================ */
 
-const CACHE_VERSION = 'ruchers-vl-beta-v4.6.0';
+const CACHE_VERSION = 'ruchers-vl-beta-v4.7.0';
 const CACHE_PREFIX  = 'ruchers-vl-beta-';  // la bêta ne touche jamais aux caches de /app/
 
 // Bibliothèques externes (versions figées dans leur adresse) : gardées d'une version à l'autre
@@ -29,6 +29,7 @@ const STATIC_ASSETS = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
+  './js/demo.js',
   './js/firebase-init.js',
   './js/icons.js',
   './js/data.js',
